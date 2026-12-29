@@ -1,0 +1,5 @@
+import {T,V,hex,cl,lerp,ss,io,path,G,skyDome} from './lib.js';import {city} from './city.js';import {dusk} from './look.js';
+export default async E=>{const s=new T.Scene();const c=city();s.add(c,skyDome());dusk();G.uTop.value=hex('#061019');G.uHor.value=hex('#12404a',.75);G.uFog.value=V(.00015,.0005,0);
+ const K=[[0,330,1150,-1500],[1.6,250,820,-1050],[3.4,60,470,-420],[5.6,-300,210,700]],Q=[[0,-60,0,300],[1.6,-120,40,700],[3.4,-300,60,1300],[5.6,-470,90,2400]];
+ return{n:1,dur:5.6,scene:s,sub:t=>t>4.4?9:5,post:t=>({ex:1.4,bl:.2,sh:.55,gli:Math.max(0,1-t*5)+.6*Math.max(0,1-Math.abs(t-5.55)*8)}),update(t){G.uTime.value=t+20;c.traffic(t);const p=path(K,t),q=path(Q,t);G.uSc3.value.set(0,60+2600*Math.pow(ss(.25,4.6,t),1.6)+(t>4.6?(t-4.6)*3000:0),200);return{p:V(...p),t:V(...q),fov:lerp(56,70,ss(3,5.6,t)),roll:lerp(-.18,.10,ss(0,5,t)),near:1}},
+ hud:t=>({a:ss(.2,.6,t),nome:'JACARTA',sub:'gerando a cidade em código',num:Math.floor(lerp(0,c.count,ss(.3,4.8,t))).toLocaleString('pt-BR'),dir:'prédios criados'})}}

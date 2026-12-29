@@ -1,0 +1,5 @@
+import {T,V,hex,cl,lerp,ss,io,path,G,skyDome,rain} from './lib.js';import {city} from './city.js';import {dusk} from './look.js';
+export default async E=>{const s=new T.Scene();const c=city();s.add(c,skyDome());const r=rain(2200,V(60,60,60),1.3,.010,.35);r.material.uniforms.uNear.value=7;s.add(r);dusk();G.uTop.value=hex('#061019');G.uHor.value=hex('#164250',.8);
+ const K=[[0,-15,128,-34],[.9,-14,130,-6],[1.7,-120,100,240],[2.7,-452,40,900],[3.8,-466,20,1500],[4.7,-466,14,1960]];
+ return{n:2,dur:4.7,scene:s,sub:t=>t>.4?11:7,post:t=>({ex:1.3,bl:.17,sh:.42,gli:.7*Math.max(0,1-t*7)}),update(t){G.uTime.value=t+40;c.traffic(t);r.material.uniforms.uRT.value=t;const p=path(K,t),q=path([[0,2,130,0],[.9,-60,122,120],[1.7,-420,50,900],[2.7,-466,34,1700],[4.7,-466,40,2700]],t);return{p:V(...p),t:V(...q),fov:lerp(60,80,ss(.8,3.4,t)),roll:.24*Math.sin(t*1.25)*ss(4.7,3,t)}},
+ hud:t=>({nome:t<1.6?'MONAS':'JALAN THAMRIN',sub:'procurando o autor',num:Math.round(path(K,t)[1])+' m',dir:'altitude',st:0})}}

@@ -1,0 +1,11 @@
+{
+ "cidade": "jacarta",
+ "cor": "#c6ff3d",
+ "cenas": [1, 2, 3],
+ "falas": [
+  {"cena": 1, "de": 0.3, "ate": 2.6, "legenda": "Nada disso foi *filmado*.", "voz": "Nada disso foi filmado."},
+  {"cena": 1, "de": 3.0, "ate": 5.4, "legenda": "É uma cidade inteira em *código*.", "voz": "É uma cidade inteira em código."},
+  {"cena": 2, "de": 0.2, "ate": 3.6, "legenda": "Você *descreve*. |A IA programa.", "voz": "Você descreve. A inteligência artificial programa."},
+  {"cena": 3, "de": 0.4, "ate": 3.4, "legenda": "E você *dirige*.", "voz": "E você dirige."}
+ ]
+}

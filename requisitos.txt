@@ -1,0 +1,6 @@
+playwright
+numpy
+onnxruntime
+soundfile
+phonemizer-fork
+espeakng-loader

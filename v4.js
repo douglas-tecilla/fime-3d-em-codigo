@@ -1,0 +1,6 @@
+import {T,V,hex,cl,lerp,ss,io,path,G,skyDome} from './lib.js';import {city} from './city.js';import {dusk} from './look.js';import {proj,brk,ACC} from './hudv.js';
+export default async E=>{const s=new T.Scene();const c=city();s.add(c,skyDome());dusk();G.uFog.value=V(.00012,.0005,0);G.uFlash.value=0;const PT=[[-465,2180],[-465,1320],[540,800],[-480,2850],[600,1500]];
+ return{n:4,dur:4.4,scene:s,sub:5,post:t=>({ex:1.35,bl:.35,th:.25,sh:.5,vg:.6,heat:ss(.35,.6,t)*(1-ss(3.75,3.9,t)),gli:.6*Math.max(0,1-t*8)+.9*Math.max(0,1-Math.abs(t-.45)*8)+.9*Math.max(0,1-Math.abs(t-3.82)*9)}),
+ update(t){G.uTime.value=t+60;c.traffic(t*1.6);const k=io(t/4.4),a=lerp(-.35,.35,k);const C=V(-380,0,1850);return{p:V(C.x+Math.sin(a)*560,lerp(980,620,k),C.z+Math.cos(a)*620),t:V(C.x,0,C.z),fov:52,near:2,roll:lerp(.1,-.06,k)}},
+ draw(x,t){PT.forEach((p,i)=>{const a0=.9+i*.42;if(t<a0||t>3.8)return;const[X,Y,v]=proj(E,V(p[0],0,p[1]));if(!v)return;const w=130-40*ss(a0,a0+.2,t);brk(x,X-w/2,Y-w/2,w,w,t<a0+.55?ACC:'#fff',(38+i*1.7).toFixed(1).replace('.',',')+' °C',t<a0+.45?'lendo':'trânsito',1)})},
+ hud:t=>({nome:'THAMRIN',sub:'mapa de calor',num:t<3.8?'5 focos':'0 pistas',dir:t<3.8?'em análise':'ninguém',st:1,res:t>3.8?'nada':undefined})}}

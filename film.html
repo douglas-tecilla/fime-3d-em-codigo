@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:SG;font-weight:500;src:url(node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2)}@font-face{font-family:SG;font-weight:700;src:url(node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2)}@font-face{font-family:JM;font-weight:500;src:url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2)}body{margin:0;background:#000}</style><canvas id=o></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script><script type="module">
+import {Eng} from './lib.js';
+const Q0=new URLSearchParams(location.search);const {hud}=await import(Q0.get('s')[0]=='v'?'./hudv.js':'./hud.js');const Q=new URLSearchParams(location.search),W=+Q.get('w')||1280,H=Math.round(W*9/16);const s=Q.get('s');
+await Promise.all(['500 20px SG','700 20px SG','500 20px JM'].map(f=>document.fonts.load(f)));
+const E=new Eng(W,H);const {default:mk}=await import(s[0]=='v'?`./${s}.js`:`./s${s}.js`);const sc=await mk(E);if(Q.get('sub'))sc.sub=+Q.get('sub');
+const o=document.getElementById('o');const OW=+Q.get('ow')||W,OH=OW*9/16;o.width=OW;o.height=OH;const c=o.getContext('2d');
+window.dur=sc.dur;window.shot=f=>{const a=performance.now();E.frame(sc,f/30,f);c.imageSmoothingQuality='high';c.drawImage(E.r.domElement,0,0,OW,OH);if(!Q.get('nohud'))hud(c,OW,OH,sc,f/30);const u=o.toDataURL('image/jpeg',.94);window.ms=performance.now()-a;return u.slice(23)};window.ready=1</script>

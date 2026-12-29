@@ -1,0 +1,13 @@
+import {T,V,hex,cl,lerp,ss,io,path,G,skyDome,rain} from './lib.js';import {city} from './city.js';import {dusk} from './look.js';import {panel,PROMPT,CODE} from './ui.js';import {ACC} from './hudv.js';
+const mx=(a,b,k)=>V(lerp(a.x,b.x,k),lerp(a.y,b.y,k),lerp(a.z,b.z,k));
+export function look(k){ // 0 noite → 1 amanhecer
+ const L=(n,a,b)=>G[n].value.copy(mx(a,b,k));L('uTop',hex('#061019'),hex('#3b6ea8',.42));L('uHor',hex('#12404a',.75),hex('#f0a070',.62));L('uGlow',hex('#ff8a4a',.05),hex('#ff7a40',.26));L('uSunC',V(0,0,0),V(2.2,1.15,.5));L('uKeyC',V(.1,.13,.24),V(1.5,.82,.45));L('uAmb',V(.05,.065,.12),V(.19,.22,.32));L('uAmbG',V(.06,.04,.02),V(.16,.11,.08));G.uSun.value.copy(V(.80,lerp(-.1,.10,k),.62).normalize());G.uKey.value.copy(mx(V(.3,.8,.4).normalize(),V(.76,.34,.50).normalize(),k));G.uFog.value.set(lerp(.00014,.00024,k),.0008,0);G.uCloud.value=lerp(.62,.5,k)}
+export default async E=>{const s=new T.Scene();const c=city();s.add(c,skyDome());dusk();const r=rain(4200,V(60,60,60),2.0,.012,.75);r.material.uniforms.uNear.value=5;s.add(r);
+ const CM=[['amanhecer',9.0],['câmera mais baixa',10.35],['chuva forte',11.7]];
+ const K=[[0,120,560,-1180],[4,60,470,-1000],[8.4,-60,380,-760],[10.4,-120,330,-640],[11.7,-330,120,120],[14,-440,78,760]],Q=[[0,-420,-60,500],[4,-440,-40,700],[8.4,-470,0,900],[10.4,-480,0,1000],[11.7,-560,60,1300],[14,-590,95,2300]];
+ return{n:8,dur:14,scene:s,sub:t=>t>10.3&&t<12.2?8:5,post:t=>({ex:lerp(1.4,1.05,ss(9.1,10.4,t)),bl:.18,sh:.5,vg:.7,gli:1.0*Math.max(0,1-t*4)}),
+ update(t){G.uTime.value=t+20;c.traffic(t);const k=ss(9.2,10.5,t),w=ss(11.8,12.9,t);look(k*(1-.45*w));c.ground.material.uniforms.uNight.value=lerp(1,.35,k);G.uFlash.value=.35*Math.max(0,1-Math.abs(t-12.5)*8);
+  const gr=t<4.6?0:Math.pow((t-4.6)/2.6,1.5)*3600;G.uGr.value.set(-200,t>8.4?-1:Math.max(gr,1),300);c.mon.scale.y=Math.max(.001,ss(4.6,5.4,t));const sc=t<6.0?0:Math.pow((t-6.0)/2.3,1.7)*4200;G.uSc3.value.set(-200,t>9?-1:sc,300);
+  r.visible=t>11.7;r.material.uniforms.uA.value=.75*w;r.material.uniforms.uRT.value=t;const p=path(K,t),q=path(Q,t);return{p:V(...p),t:V(...q),fov:58,near:1,roll:.03*Math.sin(t*.8)}},
+ draw(x,t){panel(x,1920,1080,Math.floor(cl((t-.25)*36,0,999)),t<4.3?0:lerp(0,CODE.length,cl((t-4.3)/3.9)),t>8.6?CM:[],t);
+  const S=[['1','Descreva',0.2],['2','A IA programa',4.2],['3','Dirija',8.4]];let i=t<4.2?0:t<8.4?1:2;S.forEach(([n,l,a],j)=>{const on=j==i,X=60+j*(330),Y=110;x.globalAlpha=on?1:j<i?.75:.35;x.textAlign='left';x.fillStyle=on?ACC:'#fff';x.beginPath();x.arc(X+22,Y-12,22,0,7);x.fill();x.fillStyle='#0a0f12';x.font='700 26px SG';x.textAlign='center';x.fillText(n,X+22,Y-3);x.textAlign='left';x.fillStyle=on?ACC:'#fff';x.font='700 32px SG';x.fillText(l,X+58,Y-1);x.globalAlpha=1})}}}

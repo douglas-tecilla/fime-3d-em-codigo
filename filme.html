@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:SG;font-weight:500;src:url(node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2)}@font-face{font-family:SG;font-weight:700;src:url(node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2)}@font-face{font-family:JM;font-weight:500;src:url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2)}body{margin:0;background:#000}</style><canvas id=o></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script><script type="module">
+import {Eng} from './motor/lib.js';import {hud} from './hud.js';
+const Q=new URLSearchParams(location.search),W=+Q.get('w')||1280,H=Math.round(W*9/16),OW=+Q.get('ow')||W,OH=OW*9/16;
+await Promise.all(['500 20px SG','700 20px SG','500 20px JM'].map(f=>document.fonts.load(f)));
+const R=await (await fetch('roteiro.json')).json();const cid=(await import(`./cidades/${R.cidade}.js`)).default;
+const E=new Eng(W,H);const {default:mk}=await import(`./cenas/c${Q.get('s')}.js`);const sc=await mk(E,cid);if(Q.get('sub'))sc.sub=+Q.get('sub');
+const o=document.getElementById('o');o.width=OW;o.height=OH;const c=o.getContext('2d');c.imageSmoothingQuality='high';
+window.dur=sc.dur;window.shot=f=>{E.frame(sc,f/30,f);c.drawImage(E.r.domElement,0,0,OW,OH);hud(c,OW,OH,sc,f/30,R);return o.toDataURL('image/jpeg',.94).slice(23)};window.ready=1</script>
